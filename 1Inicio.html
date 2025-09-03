@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inicio - ADN Control</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <img src="Img/logo.png" alt="Logo">
+      <h2>ADN Control</h2>
+    </div>
+
+    <ul class="menu">
+      <li><a href="#" data-action="inicio"><i class="fas fa-home"></i> Inicio</a></li>
+
+      <li class="has-submenu">
+        <a href="#" class="has-submenu-toggle"><i class="fas fa-file-alt"></i> Preoperacionales <span class="arrow">▾</span></a>
+        <ul>
+          <li><a href="#" data-action="preoperacional">Preoperacional</a></li>
+          <li><a href="#" data-action="consultas">Consultas</a></li>
+          <li><a href="#" data-action="rev-preoperacional">Rev Preoperacional</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#" data-action="config"><i class="fas fa-cog"></i> Configuración</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <h1>Bienvenido a ADN Control</h1>
+    <p>Usa el menú lateral para abrir Preoperacionales → Preoperacional.</p>
+  </div>
+
+  <!-- MODAL: PREOPERACIONAL -->
+  <div id="modal-preoperacional" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tituloPreop">
+      <button class="close" aria-label="Cerrar">&times;</button>
+      <h2 id="tituloPreop">Preoperacional</h2>
+
+      <label for="tipoVehiculo"><strong>Tipo de vehículo</strong></label>
+      <select id="tipoVehiculo">
+        <option value="">-- Selecciona --</option>
+        <option value="cargador">Cargador</option>
+        <option value="volqueta">Volqueta</option>
+        <option value="vehiculo">Vehículo</option>
+      </select>
+
+      <!-- FORMULARIO CARGADOR (inicialmente oculto) -->
+      <div id="formCargador" class="form-encuesta" style="display:none;">
+        <h3>INSPECCIÓN PREOPERACIONAL DEL CARGADOR</h3>
+        <p><strong>SISTEMA DEL MOTOR / ENFRIAMIENTO</strong></p>
+
+        <form id="encuestaCargador">
+          <table>
+            <thead>
+              <tr>
+                <th>Ítem</th>
+                <th>Bueno ✓</th>
+                <th>Malo ✗</th>
+                <th>No aplica N/A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>FILTROS DE COMBUSTIBLE</td>
+                <td><input type="radio" name="filtros_combustible" value="Bueno"></td>
+                <td><input type="radio" name="filtros_combustible" value="Malo"></td>
+                <td><input type="radio" name="filtros_combustible" value="N/A"></td>
+              </tr>
+              <tr><td>FILTROS DE ACEITE</td>
+                <td><input type="radio" name="filtros_aceite" value="Bueno"></td>
+                <td><input type="radio" name="filtros_aceite" value="Malo"></td>
+                <td><input type="radio" name="filtros_aceite" value="N/A"></td>
+              </tr>
+              <tr><td>CORREAS TRAPEZOIDALES</td>
+                <td><input type="radio" name="correas_trapezoidales" value="Bueno"></td>
+                <td><input type="radio" name="correas_trapezoidales" value="Malo"></td>
+                <td><input type="radio" name="correas_trapezoidales" value="N/A"></td>
+              </tr>
+              <tr><td>FILTROS DE AIRE (INDICADOR)</td>
+                <td><input type="radio" name="filtros_aire" value="Bueno"></td>
+                <td><input type="radio" name="filtros_aire" value="Malo"></td>
+                <td><input type="radio" name="filtros_aire" value="N/A"></td>
+              </tr>
+              <tr><td>MANGUERAS</td>
+                <td><input type="radio" name="mangueras" value="Bueno"></td>
+                <td><input type="radio" name="mangueras" value="Malo"></td>
+                <td><input type="radio" name="mangueras" value="N/A"></td>
+              </tr>
+              <tr><td>TUBERÍAS DE COMBUSTIBLE</td>
+                <td><input type="radio" name="tuberias_combustible" value="Bueno"></td>
+                <td><input type="radio" name="tuberias_combustible" value="Malo"></td>
+                <td><input type="radio" name="tuberias_combustible" value="N/A"></td>
+              </tr>
+              <tr><td>NÚCLEO RADIADOR</td>
+                <td><input type="radio" name="nucleo_radiador" value="Bueno"></td>
+                <td><input type="radio" name="nucleo_radiador" value="Malo"></td>
+                <td><input type="radio" name="nucleo_radiador" value="N/A"></td>
+              </tr>
+              <tr><td>ADMISIÓN</td>
+                <td><input type="radio" name="admision" value="Bueno"></td>
+                <td><input type="radio" name="admision" value="Malo"></td>
+                <td><input type="radio" name="admision" value="N/A"></td>
+              </tr>
+              <tr><td>ESCAPE</td>
+                <td><input type="radio" name="escape" value="Bueno"></td>
+                <td><input type="radio" name="escape" value="Malo"></td>
+                <td><input type="radio" name="escape" value="N/A"></td>
+              </tr>
+              <tr><td>MOTOR</td>
+                <td><input type="radio" name="motor" value="Bueno"></td>
+                <td><input type="radio" name="motor" value="Malo"></td>
+                <td><input type="radio" name="motor" value="N/A"></td>
+              </tr>
+              <tr><td>BOMBA DE INYECCIÓN</td>
+                <td><input type="radio" name="bomba_inyeccion" value="Bueno"></td>
+                <td><input type="radio" name="bomba_inyeccion" value="Malo"></td>
+                <td><input type="radio" name="bomba_inyeccion" value="N/A"></td>
+              </tr>
+              <tr><td>TURBO ALIMENTADOR</td>
+                <td><input type="radio" name="turbo_alimentador" value="Bueno"></td>
+                <td><input type="radio" name="turbo_alimentador" value="Malo"></td>
+                <td><input type="radio" name="turbo_alimentador" value="N/A"></td>
+              </tr>
+              <tr><td>NIVEL DE ACEITE DE MOTOR</td>
+                <td><input type="radio" name="nivel_aceite_motor" value="Bueno"></td>
+                <td><input type="radio" name="nivel_aceite_motor" value="Malo"></td>
+                <td><input type="radio" name="nivel_aceite_motor" value="N/A"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="acciones-form">
+            <button type="button" id="guardarEncuesta">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONSULTAS -->
+  <div id="modal-consultas" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tituloCons">
+      <button class="close" aria-label="Cerrar">&times;</button>
+      <h2 id="tituloCons">Consultas de Preoperacionales</h2>
+      <p>Registros guardados en este navegador:</p>
+
+      <table id="tablaConsultas">
+        <thead>
+          <tr><th>Fecha/Hora</th><th>Tipo</th><th>Acción</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIB jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
+
+  <!-- LÓGICA JS CORREGIDA -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // elementos
+      const sidebar = document.querySelector('.sidebar');
+      const modalPre = document.getElementById('modal-preoperacional');
+      const modalCon = document.getElementById('modal-consultas');
+      const tipoSel = document.getElementById('tipoVehiculo');
+      const formCarg = document.getElementById('formCargador');
+      const btnGuardar = document.getElementById('guardarEncuesta');
+      const tablaConsultasBody = document.querySelector('#tablaConsultas tbody');
+
+      // funciones abrir/cerrar
+      function abrirModal(modal){ modal.style.display = 'block'; modal.setAttribute('aria-hidden','false'); }
+      function cerrarModal(modal){ modal.style.display = 'none'; modal.setAttribute('aria-hidden','true'); }
+
+      // Delegación de clicks en sidebar (busca data-action)
+      sidebar.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-action]');
+        if (!a) return;
+        e.preventDefault();
+        const action = a.dataset.action;
+        if (action === 'preoperacional') abrirModal(modalPre);
+        if (action === 'consultas') { cargarConsultas(); abrirModal(modalCon); }
+      });
+
+      // Toggle submenus (para que funcionen en móvil / click)
+      document.querySelectorAll('.has-submenu .has-submenu-toggle').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+
+      // Cerrar modales con botón X
+      document.querySelectorAll('.modal .close').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = btn.closest('.modal');
+          cerrarModal(modal);
+        });
+      });
+
+      // Cerrar modal al hacer click fuera del contenido
+      window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) cerrarModal(e.target);
+      });
+
+      // Mostrar formulario segun tipo seleccionado
+      tipoSel.addEventListener('change', () => {
+        formCarg.style.display = (tipoSel.value === 'cargador') ? 'block' : 'none';
+      });
+
+      // Guardar encuesta
+      btnGuardar.addEventListener('click', () => {
+        const tipo = tipoSel.value;
+        if (!tipo) { alert('Selecciona el tipo de vehículo.'); return; }
+        if (tipo !== 'cargador') { alert('Por ahora sólo Cargador implementado.'); return; }
+
+        const respuestas = leerRespuestas('#encuestaCargador');
+        const registro = {
+          fecha: new Date().toISOString(),
+          tipo: 'Cargador',
+          modulo: 'Sistema del Motor / Enfriamiento',
+          respuestas
+        };
+        guardarEnLocal(registro);
+        generarPDFCargador(registro);
+        alert('Encuesta guardada y PDF generado ✅');
+        cerrarModal(modalPre);
+      });
+
+      // leer respuestas de la tabla
+      function leerRespuestas(formSelector){
+        const filas = document.querySelectorAll(formSelector + ' tbody tr');
+        const out = [];
+        filas.forEach(tr => {
+          const item = tr.cells[0].innerText.trim();
+          const checked = tr.querySelector('input[type="radio"]:checked');
+          out.push({ item, valor: checked ? checked.value : 'Sin respuesta' });
+        });
+        return out;
+      }
+
+      // localStorage
+      function guardarEnLocal(registro){
+        const clave = 'adn_preops';
+        const arr = JSON.parse(localStorage.getItem(clave) || '[]');
+        arr.push(registro);
+        localStorage.setItem(clave, JSON.stringify(arr));
+      }
+
+      // cargar consultas a la tabla
+      function cargarConsultas(){
+        tablaConsultasBody.innerHTML = '';
+        const arr = JSON.parse(localStorage.getItem('adn_preops') || '[]');
+        if (arr.length === 0) {
+          tablaConsultasBody.innerHTML = '<tr><td colspan="3">Sin registros.</td></tr>';
+          return;
+        }
+        arr.forEach((reg, idx) => {
+          const fecha = new Date(reg.fecha);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${fecha.toLocaleString()}</td>
+            <td>${reg.tipo}</td>
+            <td><button class="btn-descargar" data-idx="${idx}">Descargar PDF</button></td>
+          `;
+          tablaConsultasBody.appendChild(tr);
+        });
+
+        // Asignar eventos a botones descargar
+        tablaConsultasBody.querySelectorAll('.btn-descargar').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = Number(btn.dataset.idx);
+            const arr2 = JSON.parse(localStorage.getItem('adn_preops') || '[]');
+            const reg = arr2[idx];
+            if (!reg) return alert('Registro no encontrado.');
+            if (reg.tipo === 'Cargador' || reg.tipo === 'Cargador') generarPDFCargador(reg);
+            else alert('Tipo no implementado aún.');
+          });
+        });
+      }
+
+      // Generar PDF con jsPDF
+      function generarPDFCargador(reg){
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFontSize(14);
+        doc.text('INSPECCIÓN PREOPERACIONAL DEL CARGADOR', 10, 15);
+        doc.setFontSize(11);
+        doc.text('Módulo: ' + reg.modulo, 10, 24);
+        doc.text('Fecha: ' + new Date(reg.fecha).toLocaleString(), 10, 32);
+
+        let y = 44;
+        doc.setFontSize(10);
+        doc.text('Ítem', 10, y);
+        doc.text('Respuesta', 160, y);
+        y += 6;
+        doc.line(10, y, 200, y);
+        y += 6;
+
+        reg.respuestas.forEach(r => {
+          if (y > 280) { doc.addPage(); y = 20; }
+          doc.text(r.item, 10, y);
+          doc.text(String(r.valor), 160, y);
+          y += 7;
+        });
+
+        const filename = 'preoperacional_cargador_' + (new Date(reg.fecha)).toISOString().replaceAll(':','-') + '.pdf';
+        doc.save(filename);
+      }
+
+      // FIN DOMContentLoaded
+    });
+  </script>
+</body>
+</html>
